@@ -328,19 +328,19 @@
                 android:orientation="vertical"
                 android:padding="18dp">
 
-                <!-- 醒目说明：两种方式均无法获取隐私系统相册 -->
+                <!-- 醒目说明：系统相册/系统照片选择器读不到隐私相册，自建选择器可以 -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_notice_warn"
+                    android:background="@drawable/bg_notice_info"
                     android:lineSpacingExtra="3dp"
                     android:paddingLeft="14dp"
                     android:paddingTop="12dp"
                     android:paddingRight="14dp"
                     android:paddingBottom="12dp"
-                    android:text="⚠ 重要说明：两种方式均无法获取 vivo 隐私系统内的相册\n自建相册选择器与系统选择器（系统相册 / 系统照片选择器）在 vivo 隐私系统下均读不到隐私空间相册。下方对比按钮仅用于复现和验证该现象。"
-                    android:textColor="#8A3A22"
+                    android:text="✔ 重要说明：对比测试的两种系统方式均无法获取 vivo 隐私系统内的相册\n「系统相册」与「系统照片选择器」都读不到隐私空间相册；本应用自建的相册选择器可以直接读取隐私相册内的图片和视频。下方按钮用于对比复现系统方式读不到的现象。"
+                    android:textColor="#3F5220"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 

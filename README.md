@@ -7,7 +7,7 @@
 | `AlbumPickerDemo.apk` | 已签名 Release APK（2.6 MB），可直接安装 |
 | `app/`、`build.gradle` 等 | 完整 Android 源码工程，可用 Android Studio 直接打开 |
 
-包名 `com.demo.albumpicker`，minSdk 26，targetSdk 34，版本 1.3。视觉采用暖棕头图 + 奶油米白底 + 鼠尾草绿点缀的卡片式风格（大圆角卡片、胶囊标签、有机色块）。纯本地运行，**未申请 INTERNET 权限**。
+包名 `com.demo.albumpicker`，minSdk 26，targetSdk 34，版本 1.4。视觉采用暖棕头图 + 奶油米白底 + 鼠尾草绿点缀的卡片式风格（大圆角卡片、胶囊标签、有机色块）。纯本地运行，**未申请 INTERNET 权限**。
 
 ## 功能
 
@@ -21,12 +21,12 @@
 - 预览页：左右滑动、显示 `1/N`，可取消选择并把结果回传给选择器；图片全屏查看，视频显示封面 + 播放按钮，点击后播放，翻页或退出自动停止。
 - 首页展示：3 列圆角网格展示已选图片/视频 + 序号角标（视频带播放图标），点击全屏预览，视频点击播放按钮即可播放（带进度条、可暂停拖动）；「重新选择」会把上次选择带入选择器；「清空」一键清除。
 - 环境诊断卡片：设备、Android 版本、运行空间 `userId/uid`、权限状态、各存储卷读取数量、耗时、异常信息。
-- 对比测试区：「系统相册」（`ACTION_GET_CONTENT`）和「系统照片选择器」（`ACTION_PICK_IMAGES`）两个按钮，用于复现和验证现象；卡片顶部有醒目说明：**两种方式均无法获取 vivo 隐私系统内的相册**（自建相册选择器与系统选择器在 vivo 隐私系统下均读不到隐私空间相册）。
+- 对比测试区：「系统相册」（`ACTION_GET_CONTENT`）和「系统照片选择器」（`ACTION_PICK_IMAGES`）两个按钮，用于复现和验证现象；卡片顶部有醒目说明：**对比测试的两种系统方式（系统相册、系统照片选择器）均无法获取 vivo 隐私系统内的相册，而应用内自建的相册选择器可以直接读取隐私相册**。
 
 ## 为什么这样能兼容 vivo 原子隐私系统
 
 1. **不调用系统选择器。** `ACTION_GET_CONTENT` / `ACTION_PICK_IMAGES` 由系统（主空间）的相册/文档界面处理；应用在隐私空间里运行时，拉起的是主空间的界面，看不到隐私空间里的照片/视频。
-2. **自建选择器直接查询当前运行空间的 MediaStore。** 选择器在应用自己的进程里查询 `MediaStore.Images` 和 `MediaStore.Video`，并枚举全部外部存储卷（`external_primary`、SD 卡等），只使用 `content://` URI。真机实测结论：在 vivo 原子隐私系统里，自建查询与系统选择器**两种方式均无法获取隐私系统内的相册**——隐私空间相册对应用侧 MediaStore 查询同样不可见。Demo 的对比测试区已加醒目说明，相关按钮与诊断卡保留用于复现和验证。
+2. **自建选择器直接查询当前运行空间的 MediaStore。** 选择器在应用自己的进程里查询 `MediaStore.Images` 和 `MediaStore.Video`，并枚举全部外部存储卷（`external_primary`、SD 卡等），只使用 `content://` URI。真机实测结论：在 vivo 原子隐私系统里，**自建选择器可以读到隐私相册（图片和视频）**；而对比测试里的「系统相册」「系统照片选择器」两种系统方式均无法获取隐私系统内的相册。Demo 的对比测试区已加醒目说明，相关按钮与诊断卡保留用于复现和验证该差异。
 3. **只用 `content://` URI，不碰文件路径。** 不读取已废弃的 `_data` 列，不调用 `BitmapFactory.decodeFile(path)`；缩略图优先走 `ContentResolver.loadThumbnail()`（图片和视频都支持），失败后图片降级为 `openInputStream` + `ImageDecoder`（API 28+）/ `BitmapFactory`（API 26~27），视频降级为 `MediaMetadataRetriever` 取帧。隐私空间里的文件路径往往被隔离或重定向，按路径读是很多应用选不到图、显示裂图的主要原因。
 4. **Android 14「部分照片访问」适配。** 同时声明并申请 `READ_MEDIA_IMAGES` + `READ_MEDIA_VIDEO` + `READ_MEDIA_VISUAL_USER_SELECTED`；用户在系统弹窗选择「允许部分照片」时仍能进入选择器（只显示被授权的照片），信息条和空态里都提供重新选择/管理照片访问的入口。
 5. **兼容多用户隔离。** 诊断卡片直接显示 `Process.myUid()/100000` 得到的 userId：vivo 隐私空间若采用独立用户隔离，移入后 userId 会大于 0；若仍是 0，说明该系统是按应用级虚拟化实现的，此时以实际读取到的图片数量为准。
@@ -38,7 +38,7 @@
 3. 返回首页，记下诊断卡片里的图片数量和 userId。
 4. 进入原子隐私系统 → 先把若干照片移入隐私系统相册 → 点「+」把「相册选取Demo」移入原子隐私系统。
 5. 在原子隐私系统内打开「相册选取Demo」→ 授权「照片和视频」（建议先选「允许全部」，避免只选了几张）→ 点「从相册选择」：
-   - 预期：按目前实测结论，应用内选择器与系统选择器两种方式均无法获取隐私系统内的相册；应用内选择器只显示当前空间对应用可见的媒体；
+   - 预期：应用内自建选择器能读到隐私空间相册里的图片和视频，切换相册、多选、预览、完成、首页展示均正常；
    - 对比：再点「系统相册」「系统照片选择器」，通常会看到主空间相册或选不到隐私照片；
    - 诊断卡片应显示隐私空间媒体库的数量（若 userId ≠ 0，说明是独立用户隔离）。
 6. 若应用内选择器为空：
@@ -77,4 +77,4 @@ app/src/main/java/com/demo/albumpicker/
   MediaItem.java / Album.java / Ui.java / ToastUtil.java
 app/src/main/res/layout/   activity_main / activity_picker / activity_preview / item_photo / item_album / item_selected_photo
 app/src/main/res/drawable/ 图标与按钮、徽标、圆角背景等
-```"# vivo_photo" 
+```
