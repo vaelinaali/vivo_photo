@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="336dp"
+    android:viewportWidth="360"
+    android:viewportHeight="336">
+    <!-- 暖棕底 + 底部柔和弧形 -->
+    <path
+        android:fillColor="#8C5C41"
+        android:pathData="M0,0 H360 V262 Q180,344 0,262 Z" />
+    <!-- 顶部淡淡的有机色块，呼应参考风格 -->
+    <path
+        android:fillColor="#14FFFFFF"
+        android:pathData="M18,34 C40,10 96,12 112,44 C126,72 92,96 52,92 C14,88 -4,58 18,34 Z" />
+    <path
+        android:fillColor="#16FFFFFF"
+        android:pathData="M292,168 C314,150 352,156 360,184 L360,252 C340,272 300,266 286,242 C272,220 272,182 292,168 Z" />
+    <path
+        android:fillColor="#14000000"
+        android:pathData="M152,278 C212,266 292,274 348,250 C318,304 224,336 152,278 Z" />
+</vector>

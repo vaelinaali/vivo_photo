@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主色：暖棕 + 奶油米白 + 鼠尾草绿 -->
+    <color name="header_brown">#8C5C41</color>
+    <color name="header_brown_dark">#7C4F37</color>
+    <color name="page_bg">#F6F2EC</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="card_sage">#EEF1E4</color>
+    <color name="card_sage_stroke">#DDE3CF</color>
+
+    <color name="accent">#9CB76B</color>
+    <color name="accent_pressed">#88A356</color>
+    <color name="accent_disabled">#D9DFC8</color>
+    <color name="accent_dark">#5E7433</color>
+
+    <color name="text_primary">#2B2622</color>
+    <color name="text_secondary">#7A736B</color>
+    <color name="text_hint">#A9A29A</color>
+    <color name="outline">#DCD5C9</color>
+    <color name="divider">#ECE5DA</color>
+    <color name="bar_bg">#FFFDF9</color>
+
+    <color name="pill_pink_bg">#FBEFE9</color>
+    <color name="pill_pink_stroke">#EFCFC3</color>
+    <color name="maroon">#6A2F28</color>
+    <color name="chip_sage_bg">#ECF0E2</color>
+    <color name="chip_sage_text">#56633A</color>
+
+    <color name="ic_launcher_bg">#8C5C41</color>
+</resources>

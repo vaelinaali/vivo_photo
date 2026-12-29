@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.AlbumPicker" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorPrimaryDark">@color/page_bg</item>
+        <item name="colorAccent">@color/accent_dark</item>
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:statusBarColor">@color/page_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/page_bg</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+    </style>
+
+    <!-- 选择器页：奶油米白底 -->
+    <style name="Theme.AlbumPicker" parent="Base.Theme.AlbumPicker" />
+
+    <!-- 首页：顶部暖棕头图，状态栏用浅色图标 -->
+    <style name="Theme.AlbumPicker.Home" parent="Base.Theme.AlbumPicker">
+        <item name="android:statusBarColor">@color/header_brown</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- 全屏预览：黑底 -->
+    <style name="Theme.AlbumPicker.Black" parent="Base.Theme.AlbumPicker">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#000000</item>
+    </style>
+
+</resources>
